@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Hace responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker</title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Librería de gráficas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Expense Tracker</h1>
+
+    <!-- ==============================
+         RESUMEN (INGRESOS / BALANCE / GASTOS)
+    ============================== -->
+    <div class="resumen">
+
+        <div class="ingresos">
+            <h3>Ingresos</h3>
+            <p id="ingresos">$0</p>
+        </div>
+
+        <!-- Balance centrado -->
+        <div class="balance-mini">
+            <h3>Balance</h3>
+            <p id="balance">$0</p>
+        </div>
+
+        <div class="gastos">
+            <h3>Gastos</h3>
+            <p id="gastos">$0</p>
+        </div>
+
+    </div>
+
+    <!-- ==============================
+         GRÁFICA
+    ============================== -->
+    <div class="grafica-container">
+        <canvas id="grafica"></canvas>
+    </div>
+
+    <!-- ==============================
+         FORMULARIO
+    ============================== -->
+    <div class="formulario">
+
+        <!-- Descripción -->
+        <input type="text" id="texto" placeholder="Descripción">
+
+        <!-- Cantidad -->
+        <input type="number" id="cantidad" placeholder="Cantidad">
+
+        <!-- Tipo -->
+        <select id="tipo">
+            <option value="ingreso">Ingreso</option>
+            <option value="gasto">Gasto</option>
+        </select>
+
+        <!-- Botón -->
+        <button onclick="agregarTransaccion()">Agregar</button>
+
+    </div>
+
+    <!-- Mensaje de error (UX PRO) -->
+    <p id="error" class="error"></p>
+
+    <!-- Botón limpiar todo -->
+    <button class="limpiar" onclick="limpiarTodo()">Limpiar todo</button>
+
+    <!-- ==============================
+         LISTAS
+    ============================== -->
+    <div class="listas">
+
+        <div>
+            <h3>Ingresos</h3>
+            <ul id="lista-ingresos"></ul>
+        </div>
+
+        <div>
+            <h3>Gastos</h3>
+            <ul id="lista-gastos"></ul>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

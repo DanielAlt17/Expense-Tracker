@@ -1,0 +1,231 @@
+/* ==============================
+   RESET
+============================== */
+* {
+    box-sizing: border-box;
+}
+
+/* ==============================
+   GENERAL
+============================== */
+body {
+    background: #0f172a;
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+}
+
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 15px;
+}
+
+h1 {
+    text-align: center;
+}
+
+/* ==============================
+   RESUMEN
+============================== */
+.resumen {
+    display: flex;
+    align-items: center;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.resumen div {
+    flex: 1;
+}
+
+/* Alineaciones correctas */
+.ingresos {
+    color: #22c55e;
+    text-align: left;
+}
+
+.balance-mini {
+    text-align: center;
+}
+
+.gastos {
+    color: #ef4444;
+    text-align: right;
+}
+
+/* Balance destacado */
+.balance-mini {
+    background: #0f172a;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.balance-mini p {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ==============================
+   GRÁFICA
+============================== */
+.grafica-container {
+    margin-top: 20px;
+    background: #1e293b;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+canvas {
+    width: 100% !important;
+    max-height: 250px;
+}
+
+/* ==============================
+   FORMULARIO
+============================== */
+.formulario {
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+}
+
+.formulario input,
+.formulario select {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+}
+
+.formulario button {
+    background: #3b82f6;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+/* ==============================
+   ERROR UX
+============================== */
+.error {
+    color: #ef4444;
+    text-align: center;
+    margin-top: -10px;
+}
+
+/* ==============================
+   BOTÓN LIMPIAR
+============================== */
+.limpiar {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    background: #ef4444;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+/* ==============================
+   LISTAS (CORREGIDO 🔥)
+============================== */
+.listas {
+    display: flex;
+    justify-content: space-between; /* separa extremos */
+    gap: 20px;
+}
+
+/* Cada columna */
+.listas > div {
+    width: 48%;
+}
+
+/* Títulos */
+.listas h3 {
+    margin-bottom: 10px;
+}
+
+/* ==============================
+   ITEMS
+============================== */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #1e293b;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Fecha */
+.fecha {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* Ingresos alineados izquierda */
+#lista-ingresos li {
+    text-align: left;
+}
+
+/* Gastos alineados derecha + invertidos */
+#lista-gastos li {
+    text-align: right;
+    flex-direction: row-reverse; /* 👈 clave */
+}
+
+/* Botón eliminar */
+li button {
+    background: #ef4444;
+    border: none;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+@media (max-width: 600px) {
+
+    .resumen {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .formulario {
+        flex-direction: column;
+    }
+
+    .listas {
+        flex-direction: column;
+    }
+
+    .listas > div {
+        width: 100%;
+    }
+
+    /* Volver a normal en móvil */
+    #lista-gastos li {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    canvas {
+        max-height: 200px;
+    }
+}
